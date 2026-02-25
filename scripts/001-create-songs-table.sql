@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS songs (
+  id SERIAL PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  artist VARCHAR(255) NOT NULL,
+  album VARCHAR(255) DEFAULT '',
+  genre VARCHAR(100) DEFAULT '',
+  duration INTEGER DEFAULT 0,
+  file_url TEXT NOT NULL,
+  cover_url TEXT DEFAULT '',
+  file_type VARCHAR(10) NOT NULL CHECK (file_type IN ('audio', 'video')),
+  plays INTEGER DEFAULT 0,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+  updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
